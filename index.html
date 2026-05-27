@@ -1,0 +1,169 @@
+export default function OrcusLandingPage() {
+  return (
+    <div className="min-h-screen bg-stone-950 text-stone-100 font-sans">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-stone-800">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(120,113,108,0.15),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(180,83,9,0.12),transparent_35%)]" />
+
+        <div className="relative max-w-7xl mx-auto px-6 py-28 lg:py-36">
+          <div className="max-w-3xl">
+            <p className="tracking-[0.35em] uppercase text-amber-500 text-sm mb-6">
+              Orcus Consulting
+            </p>
+
+            <h1 className="text-5xl md:text-7xl leading-tight font-light tracking-wide text-stone-50">
+              AIとDXを、
+              <br />
+              静かに、確実に。
+            </h1>
+
+            <p className="mt-8 text-lg md:text-xl text-stone-300 leading-relaxed">
+              Orcusでは、AI導入・DX推進・Microsoft 365 / Power Platform活用に関する
+              無料相談を提供しています。
+              業務改善から実運用まで、現場目線で伴走します。
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a
+                href="#contact"
+                className="px-7 py-4 rounded-2xl bg-amber-600 hover:bg-amber-500 transition-all duration-300 text-white shadow-xl shadow-amber-950/40"
+              >
+                無料相談はこちら
+              </a>
+
+              <a
+                href="#services"
+                className="px-7 py-4 rounded-2xl border border-stone-700 hover:border-stone-500 hover:bg-stone-900 transition-all duration-300"
+              >
+                サービスを見る
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="max-w-7xl mx-auto px-6 py-24">
+        <div className="mb-16 text-center">
+          <p className="text-amber-500 tracking-[0.3em] uppercase text-sm mb-4">
+            Services
+          </p>
+          <h2 className="text-4xl md:text-5xl font-light text-stone-50">
+            ご提供内容
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="rounded-3xl border border-stone-800 bg-stone-900/60 backdrop-blur p-8 shadow-2xl shadow-black/20">
+            <div className="w-14 h-14 rounded-2xl bg-amber-600/20 flex items-center justify-center mb-6 text-2xl">
+              AI
+            </div>
+            <h3 className="text-2xl font-medium mb-4 text-stone-100">
+              AI導入無料相談
+            </h3>
+            <p className="text-stone-400 leading-relaxed">
+              ChatGPTやCopilotなどの生成AIを、業務にどう活用できるかを整理。
+              導入検討・業務適用・ガイドライン整備までサポートします。
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-stone-800 bg-stone-900/60 backdrop-blur p-8 shadow-2xl shadow-black/20">
+            <div className="w-14 h-14 rounded-2xl bg-amber-600/20 flex items-center justify-center mb-6 text-2xl">
+              DX
+            </div>
+            <h3 className="text-2xl font-medium mb-4 text-stone-100">
+              DX推進無料相談
+            </h3>
+            <p className="text-stone-400 leading-relaxed">
+              属人化・紙運用・非効率なフローを見直し、
+              現場に根付くDX施策をご提案。
+              小規模な改善から段階的に推進します。
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-stone-800 bg-stone-900/60 backdrop-blur p-8 shadow-2xl shadow-black/20">
+            <div className="w-14 h-14 rounded-2xl bg-amber-600/20 flex items-center justify-center mb-6 text-2xl">
+              M365
+            </div>
+            <h3 className="text-2xl font-medium mb-4 text-stone-100">
+              M365 / Power Platform活用相談
+            </h3>
+            <p className="text-stone-400 leading-relaxed">
+              Teams、SharePoint、Power Apps、Power Automateなどを活用し、
+              日々の業務を効率化。
+              ノーコード・ローコード活用も支援します。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Philosophy */}
+      <section className="border-y border-stone-800 bg-stone-900/40">
+        <div className="max-w-6xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <p className="text-amber-500 tracking-[0.3em] uppercase text-sm mb-4">
+              Philosophy
+            </p>
+            <h2 className="text-4xl md:text-5xl font-light leading-tight mb-8">
+              和の静けさと、
+              <br />
+              現代技術の融合。
+            </h2>
+          </div>
+
+          <div className="text-stone-300 leading-loose text-lg">
+            Orcusは、単なるツール導入ではなく、
+            「実際に現場で使い続けられる仕組み」を重視しています。
+            過剰なシステム化ではなく、
+            必要な場所へ必要な技術を静かに届けることを目指します。
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="max-w-6xl mx-auto px-6 py-24">
+        <div className="text-center mb-14">
+          <p className="text-amber-500 tracking-[0.3em] uppercase text-sm mb-4">
+            Contact
+          </p>
+          <h2 className="text-4xl md:text-5xl font-light text-stone-50 mb-6">
+            無料相談フォーム
+          </h2>
+          <p className="text-stone-400 max-w-2xl mx-auto leading-relaxed">
+            AI導入、DX推進、Microsoft 365 / Power Platform活用について、
+            お気軽にご相談ください。
+          </p>
+        </div>
+
+        <div className="rounded-3xl overflow-hidden border border-stone-800 bg-stone-900/60 shadow-2xl shadow-black/30 p-4 md:p-8">
+          <iframe
+            title="Orcus Contact Form"
+            width="100%"
+            height="720"
+            src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqvDpH458k-tEQlkYA2osN23Xnw6zoJOuLuKsOxlwxFUQk5ZMzdJSVVHT0dFOUs4TDY3RVNVTEtEOS4u&embed=true"
+            frameBorder="0"
+            marginWidth="0"
+            marginHeight="0"
+            style={{ border: 'none', maxWidth: '100%' }}
+            allowFullScreen
+          >
+            {' '}
+          </iframe>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-stone-800 bg-stone-950">
+        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-stone-500">
+          <div className="tracking-[0.3em] uppercase text-stone-400">
+            Orcus
+          </div>
+
+          <div>
+            Crafted and provided by Orcus.
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
