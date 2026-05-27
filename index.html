@@ -1,169 +1,377 @@
-export default function OrcusLandingPage() {
-  return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 font-sans">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-stone-800">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(120,113,108,0.15),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(180,83,9,0.12),transparent_35%)]" />
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orcus | AI・DX無料相談</title>
 
-        <div className="relative max-w-7xl mx-auto px-6 py-28 lg:py-36">
-          <div className="max-w-3xl">
-            <p className="tracking-[0.35em] uppercase text-amber-500 text-sm mb-6">
-              Orcus Consulting
-            </p>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-            <h1 className="text-5xl md:text-7xl leading-tight font-light tracking-wide text-stone-50">
-              AIとDXを、
-              <br />
-              静かに、確実に。
-            </h1>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-            <p className="mt-8 text-lg md:text-xl text-stone-300 leading-relaxed">
-              Orcusでは、AI導入・DX推進・Microsoft 365 / Power Platform活用に関する
-              無料相談を提供しています。
-              業務改善から実運用まで、現場目線で伴走します。
-            </p>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0e0c;
+      color: #f5f5f4;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                className="px-7 py-4 rounded-2xl bg-amber-600 hover:bg-amber-500 transition-all duration-300 text-white shadow-xl shadow-amber-950/40"
-              >
-                無料相談はこちら
-              </a>
+    h1, h2, h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 400;
+    }
 
-              <a
-                href="#services"
-                className="px-7 py-4 rounded-2xl border border-stone-700 hover:border-stone-500 hover:bg-stone-900 transition-all duration-300"
-              >
-                サービスを見る
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
 
-      {/* Services */}
-      <section id="services" className="max-w-7xl mx-auto px-6 py-24">
-        <div className="mb-16 text-center">
-          <p className="text-amber-500 tracking-[0.3em] uppercase text-sm mb-4">
-            Services
-          </p>
-          <h2 className="text-4xl md:text-5xl font-light text-stone-50">
-            ご提供内容
-          </h2>
-        </div>
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
 
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="rounded-3xl border border-stone-800 bg-stone-900/60 backdrop-blur p-8 shadow-2xl shadow-black/20">
-            <div className="w-14 h-14 rounded-2xl bg-amber-600/20 flex items-center justify-center mb-6 text-2xl">
-              AI
-            </div>
-            <h3 className="text-2xl font-medium mb-4 text-stone-100">
-              AI導入無料相談
-            </h3>
-            <p className="text-stone-400 leading-relaxed">
-              ChatGPTやCopilotなどの生成AIを、業務にどう活用できるかを整理。
-              導入検討・業務適用・ガイドライン整備までサポートします。
-            </p>
-          </div>
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(217,119,6,0.12), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(120,113,108,0.15), transparent 35%);
+    }
 
-          <div className="rounded-3xl border border-stone-800 bg-stone-900/60 backdrop-blur p-8 shadow-2xl shadow-black/20">
-            <div className="w-14 h-14 rounded-2xl bg-amber-600/20 flex items-center justify-center mb-6 text-2xl">
-              DX
-            </div>
-            <h3 className="text-2xl font-medium mb-4 text-stone-100">
-              DX推進無料相談
-            </h3>
-            <p className="text-stone-400 leading-relaxed">
-              属人化・紙運用・非効率なフローを見直し、
-              現場に根付くDX施策をご提案。
-              小規模な改善から段階的に推進します。
-            </p>
-          </div>
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding: 100px 0;
+    }
 
-          <div className="rounded-3xl border border-stone-800 bg-stone-900/60 backdrop-blur p-8 shadow-2xl shadow-black/20">
-            <div className="w-14 h-14 rounded-2xl bg-amber-600/20 flex items-center justify-center mb-6 text-2xl">
-              M365
-            </div>
-            <h3 className="text-2xl font-medium mb-4 text-stone-100">
-              M365 / Power Platform活用相談
-            </h3>
-            <p className="text-stone-400 leading-relaxed">
-              Teams、SharePoint、Power Apps、Power Automateなどを活用し、
-              日々の業務を効率化。
-              ノーコード・ローコード活用も支援します。
-            </p>
-          </div>
-        </div>
-      </section>
+    .eyebrow {
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #f59e0b;
+      font-size: 0.8rem;
+      margin-bottom: 24px;
+    }
 
-      {/* Philosophy */}
-      <section className="border-y border-stone-800 bg-stone-900/40">
-        <div className="max-w-6xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <p className="text-amber-500 tracking-[0.3em] uppercase text-sm mb-4">
-              Philosophy
-            </p>
-            <h2 className="text-4xl md:text-5xl font-light leading-tight mb-8">
-              和の静けさと、
-              <br />
-              現代技術の融合。
-            </h2>
-          </div>
+    h1 {
+      font-size: clamp(3rem, 8vw, 5.8rem);
+      line-height: 1.25;
+      margin-bottom: 32px;
+      color: #fafaf9;
+    }
 
-          <div className="text-stone-300 leading-loose text-lg">
-            Orcusは、単なるツール導入ではなく、
-            「実際に現場で使い続けられる仕組み」を重視しています。
-            過剰なシステム化ではなく、
-            必要な場所へ必要な技術を静かに届けることを目指します。
-          </div>
-        </div>
-      </section>
+    .hero p {
+      font-size: 1.15rem;
+      color: #d6d3d1;
+      margin-bottom: 40px;
+    }
 
-      {/* Contact */}
-      <section id="contact" className="max-w-6xl mx-auto px-6 py-24">
-        <div className="text-center mb-14">
-          <p className="text-amber-500 tracking-[0.3em] uppercase text-sm mb-4">
-            Contact
-          </p>
-          <h2 className="text-4xl md:text-5xl font-light text-stone-50 mb-6">
-            無料相談フォーム
-          </h2>
-          <p className="text-stone-400 max-w-2xl mx-auto leading-relaxed">
-            AI導入、DX推進、Microsoft 365 / Power Platform活用について、
-            お気軽にご相談ください。
-          </p>
-        </div>
+    .buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-        <div className="rounded-3xl overflow-hidden border border-stone-800 bg-stone-900/60 shadow-2xl shadow-black/30 p-4 md:p-8">
-          <iframe
-            title="Orcus Contact Form"
-            width="100%"
-            height="720"
-            src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqvDpH458k-tEQlkYA2osN23Xnw6zoJOuLuKsOxlwxFUQk5ZMzdJSVVHT0dFOUs4TDY3RVNVTEtEOS4u&embed=true"
-            frameBorder="0"
-            marginWidth="0"
-            marginHeight="0"
-            style={{ border: 'none', maxWidth: '100%' }}
-            allowFullScreen
-          >
-            {' '}
-          </iframe>
-        </div>
-      </section>
+    .btn {
+      text-decoration: none;
+      padding: 16px 28px;
+      border-radius: 16px;
+      transition: 0.3s ease;
+      display: inline-block;
+      font-weight: 500;
+    }
 
-      {/* Footer */}
-      <footer className="border-t border-stone-800 bg-stone-950">
-        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-stone-500">
-          <div className="tracking-[0.3em] uppercase text-stone-400">
-            Orcus
-          </div>
+    .btn-primary {
+      background: #d97706;
+      color: white;
+    }
 
-          <div>
-            Crafted and provided by Orcus.
-          </div>
-        </div>
-      </footer>
+    .btn-primary:hover {
+      background: #f59e0b;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #f5f5f4;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.05);
+    }
+
+    .hero-svg {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 520px;
+      opacity: 0.22;
+    }
+
+    section {
+      padding: 110px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-top: 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: rgba(28,25,23,0.75);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 36px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245,158,11,0.4);
+    }
+
+    .icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(245,158,11,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      color: #f59e0b;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+    }
+
+    .card p {
+      color: #d6d3d1;
+    }
+
+    .philosophy {
+      background: rgba(28,25,23,0.5);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .philosophy-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 50px;
+      align-items: center;
+    }
+
+    .philosophy-text {
+      color: #d6d3d1;
+      font-size: 1.1rem;
+    }
+
+    .contact-box {
+      background: rgba(28,25,23,0.75);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 30px;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      min-height: 720px;
+      border: none;
+      border-radius: 20px;
+      background: white;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 36px 0;
+      color: #a8a29e;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #e7e5e4;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-svg {
+        width: 360px;
+        right: -140px;
+        opacity: 0.12;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        text-align: center;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow">Orcus Consulting</div>
+
+      <h1>
+        AIとDXを、<br>
+        静かに、確実に。
+      </h1>
+
+      <p>
+        Orcusでは、AI導入・DX推進・Microsoft 365 / Power Platform活用に関する
+        無料相談を提供しています。<br>
+        業務改善から実運用まで、現場目線で伴走します。
+      </p>
+
+      <div class="buttons">
+        <a href="#contact" class="btn btn-primary">無料相談はこちら</a>
+        <a href="#services" class="btn btn-secondary">サービスを見る</a>
+      </div>
     </div>
-  )
-}
+
+    <svg class="hero-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="200" stroke="#f59e0b" stroke-width="1" />
+      <circle cx="250" cy="250" r="150" stroke="#f59e0b" stroke-width="1" />
+      <circle cx="250" cy="250" r="100" stroke="#f59e0b" stroke-width="1" />
+      <path d="M250 40C300 150 360 200 460 250C360 300 300 350 250 460C200 350 140 300 40 250C140 200 200 150 250 40Z" stroke="#fbbf24" stroke-width="2" />
+    </svg>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <div class="eyebrow">Services</div>
+        <h2>ご提供内容</h2>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">AI</div>
+          <h3>AI導入無料相談</h3>
+          <p>
+            ChatGPTやCopilotなどの生成AIを、業務にどう活用できるかを整理。
+            導入検討・業務適用・ガイドライン整備までサポートします。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">DX</div>
+          <h3>DX推進無料相談</h3>
+          <p>
+            属人化・紙運用・非効率なフローを見直し、
+            現場に根付くDX施策をご提案。
+            小規模な改善から段階的に推進します。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">M365</div>
+          <h3>M365 / Power Platform活用相談</h3>
+          <p>
+            Teams、SharePoint、Power Apps、Power Automateなどを活用し、
+            日々の業務を効率化。
+            ノーコード・ローコード活用も支援します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="philosophy">
+    <div class="container philosophy-wrap">
+      <div>
+        <div class="eyebrow">Philosophy</div>
+        <h2>
+          和の静けさと、<br>
+          現代技術の融合。
+        </h2>
+      </div>
+
+      <div class="philosophy-text">
+        Orcusは、単なるツール導入ではなく、
+        「実際に現場で使い続けられる仕組み」を重視しています。<br><br>
+        過剰なシステム化ではなく、
+        必要な場所へ必要な技術を静かに届けることを目指します。
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <div class="eyebrow">Contact</div>
+        <h2>無料相談フォーム</h2>
+      </div>
+
+      <div class="contact-box">
+        <iframe
+          src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqvDpH458k-tEQlkYA2osN23Xnw6zoJOuLuKsOxlwxFUQk5ZMzdJSVVHT0dFOUs4TDY3RVNVTEtEOS4u&embed=true"
+          allowfullscreen
+          webkitallowfullscreen
+          mozallowfullscreen
+          msallowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div class="footer-logo">Orcus</div>
+      <div>Crafted and provided by Orcus.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
