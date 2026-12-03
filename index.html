@@ -1,386 +1,1446 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orcus | AI・DX無料相談</title>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orcus | DX・業務自動化・生成AI導入支援サービス</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --navy-dark: #091E42;
+      --navy: #0D2D5E;
+      --navy-light: #1A4380;
+      --crimson: #A80F24;
+      --crimson-hover: #8A0B1C;
+      --crimson-soft: #FDF2F4;
+      --bg-light: #F4F6FA;
+      --white: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --shadow-sm: 0 2px 8px rgba(13, 45, 94, 0.06);
+      --shadow-md: 0 8px 24px rgba(13, 45, 94, 0.10);
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: #0f0e0c;
-      color: #f5f5f4;
-      line-height: 1.7;
-      overflow-x: hidden;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      line-height: 1.75;
+      background-color: var(--white);
     }
 
-    h1, h2, h3 {
-      font-family: 'Noto Serif JP', serif;
-      font-weight: 400;
+    a {
+      text-decoration: none;
+      color: inherit;
     }
 
     .container {
-      width: 90%;
-      max-width: 1200px;
-      margin: auto;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    .hero {
-      position: relative;
-      min-height: 100vh;
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
       display: flex;
       align-items: center;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      justify-content: space-between;
+      height: 72px;
     }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at top right, rgba(217,119,6,0.12), transparent 35%),
-        radial-gradient(circle at bottom left, rgba(120,113,108,0.15), transparent 35%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 760px;
-      padding: 100px 0;
-    }
-
-    .eyebrow {
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: #f59e0b;
-      font-size: 0.8rem;
-      margin-bottom: 24px;
-    }
-
-    h1 {
-      font-size: clamp(3rem, 8vw, 5.8rem);
-      line-height: 1.25;
-      margin-bottom: 32px;
-      color: #fafaf9;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: #d6d3d1;
-      margin-bottom: 40px;
-    }
-
-    .buttons {
+    .brand {
       display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--navy);
+      letter-spacing: 0.04em;
     }
 
-    .btn {
-      text-decoration: none;
-      padding: 16px 28px;
-      border-radius: 16px;
-      transition: 0.3s ease;
-      display: inline-block;
+    .brand img {
+      height: 44px;
+      width: 44px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
       font-weight: 500;
     }
 
-    .btn-primary {
-      background: #d97706;
-      color: white;
+    nav a:hover {
+      color: var(--crimson);
     }
 
-    .btn-primary:hover {
-      background: #f59e0b;
-      transform: translateY(-2px);
+    .btn-header {
+      background: var(--crimson);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: background 0.2s;
     }
 
-    .btn-secondary {
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #f5f5f4;
+    .btn-header:hover {
+      background: var(--crimson-hover);
+      color: var(--white);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255,255,255,0.05);
-    }
-
-    .hero-svg {
-      position: absolute;
-      right: -120px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 520px;
-      opacity: 0.22;
-    }
-
-    section {
-      padding: 110px 0;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 70px;
-    }
-
-    .section-title h2 {
-      font-size: clamp(2.2rem, 5vw, 4rem);
-      margin-top: 12px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 28px;
-    }
-
-    .card {
-      background: rgba(28,25,23,0.75);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 28px;
-      padding: 36px;
-      backdrop-filter: blur(10px);
-      transition: 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(245,158,11,0.4);
-    }
-
-    .icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: rgba(245,158,11,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 22px;
-      color: #f59e0b;
-      font-weight: bold;
-      font-size: 1.1rem;
-    }
-
-    .card h3 {
-      font-size: 1.6rem;
-      margin-bottom: 18px;
-    }
-
-    .card p {
-      color: #d6d3d1;
-    }
-
-    .philosophy {
-      background: rgba(28,25,23,0.5);
-      border-top: 1px solid rgba(255,255,255,0.08);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .philosophy-wrap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 50px;
-      align-items: center;
-    }
-
-    .philosophy-text {
-      color: #d6d3d1;
-      font-size: 1.1rem;
-    }
-
-    .contact-box {
-      background: rgba(28,25,23,0.75);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 30px;
-      padding: 24px;
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 76px 0 88px;
+      position: relative;
       overflow: hidden;
     }
 
-    iframe {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #FFD166;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 32px;
+      line-height: 1.85;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--crimson);
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(168, 15, 36, 0.45);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Animated SVG Hero Illustration */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-svg {
       width: 100%;
-      min-height: 720px;
-      border: none;
-      border-radius: 20px;
-      background: white;
+      max-width: 440px;
+      height: auto;
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.28));
     }
 
-    footer {
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 36px 0;
-      color: #a8a29e;
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -40;
+      }
     }
 
-    .footer-wrap {
+    @keyframes orbitSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseCore {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .flow-line {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.6s linear infinite;
+    }
+
+    .orbit-ring-1 {
+      transform-origin: 220px 180px;
+      animation: orbitSlow 24s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      transform-origin: 220px 180px;
+      animation: orbitReverse 18s linear infinite;
+    }
+
+    .float-node-1 {
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+
+    .float-node-2 {
+      animation: floatSoft 4.6s ease-in-out 0.6s infinite;
+    }
+
+    .float-node-3 {
+      animation: floatSoft 3.8s ease-in-out 1.2s infinite;
+    }
+
+    .core-pulse {
+      transform-origin: 220px 180px;
+      animation: pulseCore 3s ease-in-out infinite;
+    }
+
+    /* Common Section Styles */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-bg {
+      background-color: var(--bg-light);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--crimson);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Grid Layouts */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--bg-light);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .icon-circle.crimson {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .pain-card {
+      border-top: 4px solid var(--navy);
+    }
+
+    .pain-card h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .pain-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Service Cards */
+    .service-card {
+      border-top: 6px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .service-card.ai {
+      border-top-color: var(--crimson);
+    }
+
+    .service-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--bg-light);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    .service-card.ai .service-tag {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .service-lead {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.93rem;
+    }
+
+    .service-list li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .service-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .pattern-box {
+      background: var(--bg-light);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+
+    .pattern-box strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Strengths */
+    .strength-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .strength-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--crimson);
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .strength-card h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    /* Use Cases */
+    .usecase-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .industry-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .industry-badge.special {
+      background: var(--crimson);
+    }
+
+    .usecase-card h4 {
+      font-size: 1.04rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .usecase-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Steps */
+    .step-card {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .step-card h4 {
+      font-size: 1.06rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing */
+    .offer-banner {
+      background: linear-gradient(135deg, var(--crimson-soft) 0%, #FFFFFF 100%);
+      border: 2px solid var(--crimson);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .offer-badge {
+      background: var(--crimson);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .offer-text h3 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .offer-text p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .offer-price {
+      text-align: right;
+    }
+
+    .offer-price .old {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .offer-price .new {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--crimson);
+      line-height: 1.2;
+    }
+
+    .offer-price .new span {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .plan-group-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plan-group-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .plan-group-badge.limited {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson);
+    }
+
+    .plan-rule-note {
+      font-size: 0.88rem;
+      color: var(--crimson);
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: var(--crimson-soft);
+      padding: 10px 16px;
+      border-radius: 6px;
+      border-left: 4px solid var(--crimson);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .table-maintenance th {
+      background: #334155;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.highlight-row {
+      background: var(--crimson-soft);
+    }
+
+    .price-cell {
+      font-weight: 900;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .pricing-note {
+      margin-top: 8px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      background: var(--bg-light);
+      padding: 16px 20px;
+      border-radius: 8px;
+      border-left: 4px solid var(--navy);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    details {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    summary {
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      font-size: 1rem;
+    }
+
+    summary::after {
+      content: "＋";
+      color: var(--crimson);
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    details[open] summary::after {
+      content: "－";
+    }
+
+    details p {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Track Record / About Orcus */
+    .track-record-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .track-record-box {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+
+    .track-stat {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .track-stat .years {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #FFD166;
+      line-height: 1.2;
+    }
+
+    .track-stat .label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .client-tags {
+      display: flex;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .footer-logo {
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: #e7e5e4;
+    .client-tags span {
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 4px;
     }
 
-    @media (max-width: 768px) {
-      .hero {
-        min-height: auto;
-      }
+    .track-detail h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
 
-      .hero-svg {
-        width: 360px;
-        right: -140px;
-        opacity: 0.12;
-      }
+    .track-detail p {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
 
-      .buttons {
-        flex-direction: column;
-      }
+    .highlight-appeal {
+      background: var(--bg-light);
+      border-left: 4px solid var(--crimson);
+      padding: 14px 18px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
 
-      .btn {
-        text-align: center;
-        width: 100%;
+    /* Contact Form */
+    .form-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .google-form-frame {
+      width: 100%;
+      height: 820px;
+      border: none;
+      display: block;
+    }
+
+    .form-placeholder {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.75);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.86rem;
+    }
+
+    /* Floating AI Chatbot Widget */
+    .chat-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy);
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(9, 30, 66, 0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .chat-launcher:hover {
+      background: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .chat-widget {
+      position: fixed;
+      right: 24px;
+      bottom: 88px;
+      z-index: 1000;
+      width: min(390px, calc(100vw - 32px));
+      height: min(560px, calc(100vh - 120px));
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(9, 30, 66, 0.28);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-widget.open {
+      display: flex;
+    }
+
+    .chat-widget-bar {
+      background: var(--navy-dark);
+      color: var(--white);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chat-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .chat-iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #f8fafc;
+    }
+
+    @media (max-width: 600px) {
+      .chat-launcher {
+        right: 16px;
+        bottom: 16px;
+        padding: 12px 18px;
+        font-size: 0.88rem;
+      }
+      .chat-widget {
+        right: 16px;
+        bottom: 76px;
       }
     }
   </style>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KFDLNF86VN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-KFDLNF86VN');
-</script>
 </head>
 <body>
 
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <img src="./確定_Orcusブランドアイコン.png" alt="Orcusロゴ" onerror="this.style.display='none'">
+        <span>Orcus</span>
+      </a>
+      <nav>
+        <a href="#services">サービス</a>
+        <a href="#usecases">活用事例</a>
+        <a href="#pricing">料金プラン</a>
+        <a href="#track-record">実績・強み</a>
+        <a href="#contact" class="btn-header">無料相談</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Hero -->
   <section class="hero">
-    <div class="container hero-content">
-      <div class="eyebrow">Orcus Consulting</div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">Microsoft Power Platform × 生成AI 業務自動化支援</div>
+          <h1>DX現場で生成AI活用を、<br>現場目線で<span>“動く仕組み”</span>に。</h1>
+          <p>
+            SaaS系Webアプリでは実現できない完全カスタマイズアプリをローコード・ノーコードで素早く構築。さらに既存IT環境に合わせた生成AI導入（Copilot / Gemini × Antigravity）まで、一気通貫で伴走します。
+          </p>
+          <a href="#contact" class="btn-primary">まずは無料相談・環境診断を申し込む →</a>
+        </div>
 
-      <h1>
-        AIとDXを、<br>
-        静かに、確実に。
-      </h1>
+        <!-- Animated SVG System Architecture Diagram -->
+        <div class="hero-visual">
+          <svg class="hero-svg" viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Orcus DX＆AI連携イメージ図">
+            <circle cx="220" cy="180" r="145" fill="url(#heroGlow)" opacity="0.35"/>
 
-      <p>
-        Orcusでは、AI導入・DX推進・Microsoft 365 / Power Platform活用に関する
-        無料相談を提供しています。<br>
-        業務改善から実運用まで、現場目線で伴走します。
-      </p>
+            <g class="orbit-ring-1">
+              <circle cx="220" cy="180" r="118" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="10 8"/>
+              <circle cx="338" cy="180" r="5" fill="#FFD166"/>
+            </g>
+            <g class="orbit-ring-2">
+              <circle cx="220" cy="180" r="82" stroke="rgba(168,15,36,0.65)" stroke-width="2" stroke-dasharray="40 16"/>
+              <circle cx="138" cy="180" r="4.5" fill="#FF6B7F"/>
+            </g>
 
-      <div class="buttons">
-        <a href="#contact" class="btn btn-primary">無料相談はこちら</a>
-        <a href="#services" class="btn btn-secondary">サービスを見る</a>
+            <path d="M108 82 L190 155" stroke="#FFD166" stroke-width="2" class="flow-line"/>
+            <path d="M332 82 L250 155" stroke="#60A5FA" stroke-width="2" class="flow-line"/>
+            <path d="M220 218 L220 278" stroke="#FF6B7F" stroke-width="2.5" class="flow-line"/>
+
+            <g class="core-pulse">
+              <circle cx="220" cy="180" r="42" fill="#A80F24" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="220" y="176" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">ORCUS</text>
+              <text x="220" y="193" text-anchor="middle" fill="#FFD166" font-size="9.5" font-weight="700">DX × AI ENGINE</text>
+            </g>
+
+            <g class="float-node-1">
+              <rect x="24" y="34" width="152" height="60" rx="10" fill="#FFFFFF" fill-opacity="0.96"/>
+              <rect x="24" y="34" width="6" height="60" rx="3" fill="#60A5FA"/>
+              <text x="42" y="59" fill="#0D2D5E" font-size="12" font-weight="900">Power Platform</text>
+              <text x="42" y="78" fill="#475569" font-size="10" font-weight="500">完全カスタムアプリ構築</text>
+            </g>
+
+            <g class="float-node-2">
+              <rect x="264" y="34" width="152" height="60" rx="10" fill="#FFFFFF" fill-opacity="0.96"/>
+              <rect x="410" y="34" width="6" height="60" rx="3" fill="#A80F24"/>
+              <text x="278" y="59" fill="#0D2D5E" font-size="12" font-weight="900">生成AI 連携</text>
+              <text x="278" y="78" fill="#475569" font-size="10" font-weight="500">Copilot / Gemini活用</text>
+            </g>
+
+            <g class="float-node-3">
+              <rect x="112" y="276" width="216" height="62" rx="10" fill="#091E42" stroke="#FFD166" stroke-width="1.5"/>
+              <text x="220" y="302" text-anchor="middle" fill="#FFD166" font-size="12" font-weight="900">現場で“動く仕組み”へ自動化</text>
+              <text x="220" y="321" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="500">日報 / 請求転記 / 規定Bot / 点検アプリ</text>
+            </g>
+
+            <defs>
+              <radialGradient id="heroGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 180) rotate(90) scale(145)">
+                <stop stop-color="#A80F24"/>
+                <stop offset="1" stop-color="#0D2D5E" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
       </div>
     </div>
-
-    <svg class="hero-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="250" cy="250" r="200" stroke="#f59e0b" stroke-width="1" />
-      <circle cx="250" cy="250" r="150" stroke="#f59e0b" stroke-width="1" />
-      <circle cx="250" cy="250" r="100" stroke="#f59e0b" stroke-width="1" />
-      <path d="M250 40C300 150 360 200 460 250C360 300 300 350 250 460C200 350 140 300 40 250C140 200 200 150 250 40Z" stroke="#fbbf24" stroke-width="2" />
-    </svg>
   </section>
 
+  <!-- 2. Pain Points -->
+  <section class="section-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Problems</span>
+        <h2>こんなお悩み、抱えていませんか？</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card pain-card">
+          <div class="icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <h3>既存SaaSが業務に合わない・M365の宝の持ち腐れ</h3>
+          <p>市販のSaaS系Webアプリを入れたが自社の細かい業務ルールに合わず、結局Excelに戻ってしまう。Microsoft 365も基本機能しか使えていない。</p>
+        </div>
+        <div class="card pain-card">
+          <div class="icon-circle crimson">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <h3>生成AI、何から始めればいいか不明</h3>
+          <p>ChatGPTやCopilotなど選択肢が多すぎて、自社にどれが合うのか、セキュリティ規定をどうすべきか決まらず止まっている。</p>
+        </div>
+        <div class="card pain-card">
+          <div class="icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3>チャット導入だけで終わってしまった</h3>
+          <p>AIツールを入れてみたものの、普段の業務とつながっておらず誰も使わなくなった。高額なシステム開発会社には頼めない。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Two Services -->
   <section id="services">
     <div class="container">
-      <div class="section-title">
-        <div class="eyebrow">Services</div>
-        <h2>ご提供内容</h2>
+      <div class="section-header">
+        <span class="section-label">Services</span>
+        <h2>Orcusが提供する2つのDX支援サービス</h2>
+        <p>現場の課題と既存IT環境に合わせて、2つの専門領域から最適なアプローチをご提案・実装します。</p>
       </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="icon">AI</div>
-          <h3>AI導入無料相談</h3>
-          <p>
-            ChatGPTやCopilotなどの生成AIを、業務にどう活用できるかを整理。
-            導入検討・業務適用・ガイドライン整備までサポートします。
-          </p>
+      <div class="grid-2">
+        <div class="card service-card">
+          <span class="service-tag">サービス ①</span>
+          <h3>Microsoft Power Platform DX業務支援</h3>
+          <p class="service-lead">M365を使い倒し、完全カスタムアプリ構築と自動化で現場をラクに</p>
+          <ul class="service-list">
+            <li><strong>Power Apps：</strong>汎用SaaSでは対応できない現場固有の業務アプリ（日報・点検表・申請など）を高速構築</li>
+            <li><strong>Power Automate：</strong>メール受信・ファイル保存・承認などの定型作業を自動連携</li>
+            <li><strong>M365活用コンサル＆内製化：</strong>Teams・SharePoint・Listsの最適設計と社内担当者への丁寧なレクチャー</li>
+          </ul>
         </div>
-
-        <div class="card">
-          <div class="icon">DX</div>
-          <h3>DX推進無料相談</h3>
-          <p>
-            属人化・紙運用・非効率なフローを見直し、
-            現場に根付くDX施策をご提案。
-            小規模な改善から段階的に推進します。
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="icon">M365</div>
-          <h3>M365 / Power Platform活用相談</h3>
-          <p>
-            Teams、SharePoint、Power Apps、Power Automateなどを活用し、
-            日々の業務を効率化。
-            ノーコード・ローコード活用も支援します。
-          </p>
+        <div class="card service-card ai">
+          <span class="service-tag">サービス ②</span>
+          <h3>中小企業向け 生成AI導入・業務自動化支援</h3>
+          <p class="service-lead">既存IT環境に応じた“2つの最適ルート”で、失敗しないAI定着へ</p>
+          <div class="pattern-box">
+            <strong>パターンA｜M365導入企業向け：Microsoft 365 Copilot 推進</strong>
+            既存のM365権限・セキュリティを継承し、Office作業時短やSharePoint社内規定Botを安全に展開。
+          </div>
+          <div class="pattern-box">
+            <strong>パターンB｜M365未導入・Google環境向け：Gemini × Antigravity</strong>
+            高額な基盤刷新不要。低コストでスモールスタートし、Web操作や情報収集・実務タスクを自律自動化。
+          </div>
+          <ul class="service-list">
+            <li>業務棚卸し・AI診断 / 社内利用ガイドライン雛形策定 / 現場向け研修もセットで伴走</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="philosophy">
-    <div class="container philosophy-wrap">
-      <div>
-        <div class="eyebrow">Philosophy</div>
-        <h2>
-          和の静けさと、<br>
-          現代技術の融合。
-        </h2>
-      </div>
-
-      <div class="philosophy-text">
-        Orcusは、単なるツール導入ではなく、
-        「実際に現場で使い続けられる仕組み」を重視しています。<br><br>
-        過剰なシステム化ではなく、
-        必要な場所へ必要な技術を静かに届けることを目指します。
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
+  <!-- 4. Why Orcus -->
+  <section class="section-bg">
     <div class="container">
-      <div class="section-title">
-        <div class="eyebrow">Contact</div>
-        <h2>無料相談フォーム</h2>
+      <div class="section-header">
+        <span class="section-label">Why Orcus</span>
+        <h2>選ばれる3つの理由</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card strength-card">
+          <div class="strength-head">
+            <div class="strength-num">01</div>
+            <div class="icon-circle crimson" style="margin-bottom:0;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+          </div>
+          <h3>汎用SaaSでは届かない「完全カスタマイズ」を素早く構築</h3>
+          <p>市販のSaaS系Webアプリでは実現できない「かゆい所に手が届く」現場専用の業務アプリを、ローコード・ノーコードで低コスト・短期間に形にします。</p>
+        </div>
+        <div class="card strength-card">
+          <div class="strength-head">
+            <div class="strength-num">02</div>
+            <div class="icon-circle" style="margin-bottom:0;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+          </div>
+          <h3>チャットで終わらない「業務フロー組み込み型」のAI実装</h3>
+          <p>単にプロンプトを教えるだけでなく、「メールが届いたらAIが要約して台帳に転記する」といった日常業務の裏側で動く仕組みまで実装します。</p>
+        </div>
+        <div class="card strength-card">
+          <div class="strength-head">
+            <div class="strength-num">03</div>
+            <div class="icon-circle" style="margin-bottom:0;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+          </div>
+          <h3>中立な最適解提案 ＆ 仕様変更OKの「アジャイル伴走」</h3>
+          <p>M365ならCopilot、未導入ならGemini × Antigravityを中立に提案。最初から完璧な要件定義書なしで着手でき、優先順位を柔軟に変えられます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Use Cases -->
+  <section id="usecases">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Use Cases</span>
+        <h2>こんな業務が自動化・効率化できます</h2>
+        <p>バックオフィスから現場部門・専門業種まで、すぐに効果を実感できる代表事例です。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card usecase-card">
+          <span class="industry-badge">総務・バックオフィス</span>
+          <h4>社内規定・マニュアル問い合わせBot</h4>
+          <p>「経費精算のルールは？」といった社員からの質問に、社内規定を参照したAIが24時間チャットで即答。問い合わせ対応工数を削減。</p>
+        </div>
+        <div class="card usecase-card">
+          <span class="industry-badge">経理・事務作業</span>
+          <h4>PDF請求書・注文書の自動抽出＆転記</h4>
+          <p>メールで届く請求書PDFをAIが自動で読み取り、取引先・金額・明細を管理Excelやシステムへ自動転記。転記ミスをゼロに。</p>
+        </div>
+        <div class="card usecase-card">
+          <span class="industry-badge">営業・会議</span>
+          <h4>商談メモ・議事録の自動要約＆ToDo化</h4>
+          <p>音声メモや会議文字起こしから決定事項・担当者別ToDoを自動抽出し、顧客リスト登録やフォローメール下書きまで自動化。</p>
+        </div>
+        <div class="card usecase-card">
+          <span class="industry-badge special">建設業</span>
+          <h4>現場写真・音声からの施工日報自動作成</h4>
+          <p>現場からPower Appsで写真と音声メモを送るだけで、AIが整形して施工日報・作業報告書を自動生成。直行直帰・残業削減を実現。</p>
+        </div>
+        <div class="card usecase-card">
+          <span class="industry-badge special">製造業</span>
+          <h4>ベテランノウハウ・トラブル事例検索AI</h4>
+          <p>過去の修理履歴や設備マニュアルをAIに参照させ、設備エラー時に若手がスマホで即座に対処法を検索可能に。技術継承を加速。</p>
+        </div>
+        <div class="card usecase-card">
+          <span class="industry-badge special">製造業・現場</span>
+          <h4>品質点検のデジタル化＆異常時アラート</h4>
+          <p>紙の点検表をタブレット入力アプリ化し、異常値入力の瞬間にPower Automateで管理者へ即時通知＋過去対策を提示。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Steps -->
+  <section class="section-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Process</span>
+        <h2>導入・伴走の4ステップ</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card step-card">
+          <span class="step-num">STEP 01</span>
+          <h4>無料相談・環境診断</h4>
+          <p>現在のIT環境と「一番減らしたい面倒な業務」をお伺いし、最適な進め方をご提案します。</p>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">STEP 02</span>
+          <h4>スタートパック開始</h4>
+          <p>初回1ヶ月限定の半額プランで、何をやるか相談しながら決定。まずは1つの業務で手応えを実感。</p>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">STEP 03</span>
+          <h4>実務実装・ルール整備</h4>
+          <p>アプリやAIエージェントの構築とあわせ、安全に運用するための社内ルールや操作手順を整備します。</p>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">STEP 04</span>
+          <h4>社内定着・継続伴走</h4>
+          <p>現場向けレクチャーを実施。その後も目的に応じて「ミニマム保守」や「スポット拡張」へ移行できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Pricing</span>
+        <h2>料金プラン</h2>
+        <p>Power Platform支援・生成AI導入支援ともに、分かりやすい統一体系（準委任契約・税抜）です。</p>
       </div>
 
-      <div class="contact-box">
-        <iframe
-          src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqvDpH458k-tEQlkYA2osN23Xnw6zoJOuLuKsOxlwxFUQk5ZMzdJSVVHT0dFOUs4TDY3RVNVTEtEOS4u&embed=true"
-          allowfullscreen
-          webkitallowfullscreen
-          mozallowfullscreen
-          msallowfullscreen>
-        </iframe>
+      <div class="offer-banner">
+        <div class="offer-text">
+          <span class="offer-badge">初回1ヶ月限定 50%OFF キャンペーン</span>
+          <h3>まずはお試し「スタートパック」</h3>
+          <p>通常30万円（レギュラープラン）相当の伴走支援を、初回1ヶ月限定で半額にてご提供。<br>実施する内容はお客様と相談しながら柔軟に決定できます。</p>
+        </div>
+        <div class="offer-price">
+          <div class="old">通常 300,000円 / 月</div>
+          <div class="new">150,000<span>円 / 初月（税抜）</span></div>
+        </div>
+      </div>
+
+      <div class="plan-group-title">
+        <span class="plan-group-badge">新規導入・本格推進</span>
+        ① 実行・導入プラン
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>プラン名</th>
+              <th>料金（税抜）</th>
+              <th>主な内容・位置づけ</th>
+              <th>おすすめの企業</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><strong>スタートパック</strong><br><small>（初回1ヶ月限定）</small></td>
+              <td class="price-cell">15万円 / 初月</td>
+              <td>通常30万円相当の支援を半額で体験（実施内容はご相談の上決定）</td>
+              <td>まずは1ヶ月試して効果と相性を確認したい企業</td>
+            </tr>
+            <tr>
+              <td><strong>レギュラー</strong><br><small>（標準・継続伴走）</small></td>
+              <td class="price-cell">30万円 / 月</td>
+              <td>業務アプリ構築、自動化フロー・AIエージェント開発を継続伴走</td>
+              <td>継続的に現場の業務改善・自動化を広げたい企業</td>
+            </tr>
+            <tr>
+              <td><strong>プレミアム</strong><br><small>（全社DX推進）</small></td>
+              <td class="price-cell">60万円 / 月</td>
+              <td>複数アプリ開発＋全社AI統合を最優先リソースで高速推進</td>
+              <td>全社規模でDXとAI活用を一気に進めたい企業</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="plan-group-title">
+        <span class="plan-group-badge limited">導入後の継続保守</span>
+        ② 継続保守・追加スポットプラン（※ご契約経験者様限定）
+      </div>
+      <div class="plan-rule-note">
+        ※「ミニマム」および「SPOT」は、一度でも上記「実行・導入プラン（スタートパック含む）」をご契約いただいたお客様専用の継続保守・追加対応プランです（単独での新規お申し込みは対象外となります）。
+      </div>
+      <div class="table-wrap table-maintenance">
+        <table>
+          <thead>
+            <tr>
+              <th>プラン名</th>
+              <th>料金（税抜）</th>
+              <th>主な内容・位置づけ</th>
+              <th>想定利用シーン</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ミニマム</strong><br><small>（相談・保守顧問）</small></td>
+              <td class="price-cell">5万円 / 月</td>
+              <td>M365・AI活用相談、内製化Q&A、月1回定例、軽微修正</td>
+              <td>導入した仕組みの保守や、社内担当者の相談窓口を継続したい場合</td>
+            </tr>
+            <tr>
+              <td><strong>SPOT</strong><br><small>（単発課題・小規模追加改修）</small></td>
+              <td class="price-cell">15万円 / 月・回</td>
+              <td>小規模フロー・Bot追加構築、機能改修、PoC試作</td>
+              <td>導入後、追加で特定機能だけピンポイントで改修・拡張したい場合</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pricing-note">
+        <strong>※ツール・ライセンス費用について：</strong>
+        上記はOrcusへの支援費用です。システム自体のライセンス費用（Microsoft 365 / Copilot / Google Workspace / API利用料等）はお客様ご負担となります。パターンA（M365 Copilot）とパターンB（Gemini × Antigravity）でOrcusの支援料金は変わりません。
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">FAQ</span>
+        <h2>よくある質問</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>生成AIやDXについて知識がなく、何をお願いすればよいか決まっていませんが相談できますか？</summary>
+          <p>はい、大歓迎です。無料相談の段階で「普段どんな作業に時間がかかっているか」をお話しいただくだけで、Orcusが優先すべき業務と最適なツールをご提案します。</p>
+        </details>
+        <details>
+          <summary>初回スタートパック（15万円）の1ヶ月だけで終了したり、その後ミニマム保守へ切り替えることはできますか？</summary>
+          <p>可能です。まずはスタートパックの1ヶ月で成果をご確認いただき、その後「レギュラー継続（30万円）」「ミニマム保守顧問（5万円）」「一旦完了」を自由にお選びいただけます。</p>
+        </details>
+        <details>
+          <summary>社内の機密情報がAIの学習に使われたり漏洩したりしませんか？</summary>
+          <p>学習オフ設定が保証された法人向け環境や、既存のMicrosoft 365アクセス権限を継承した安全な構成のみをご提案します。社内利用ガイドラインの策定もサポートいたします。</p>
+        </details>
+        <details>
+          <summary>すでに自社で作ったExcelやAccessからの移行も相談できますか？</summary>
+          <p>はい、得意分野です。既存のExcel運用をヒアリングした上で、Power Platformを活用した使いやすい業務アプリや自動集計フローへの移行を支援します。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Track Record / About Orcus -->
+  <section id="track-record">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Track Record & Capability</span>
+        <h2>Orcusの実績・できること</h2>
+      </div>
+      <div class="track-record-box">
+        <div class="track-stat">
+          <div class="years">7年以上</div>
+          <div class="label">Power Platform 導入・開発経験</div>
+          <div class="client-tags">
+            <span>大手製造業</span>
+            <span>ヘルスケア関連</span>
+            <span>製薬企業</span>
+            <span>飲料メーカー</span>
+            <span>中小企業多数</span>
+          </div>
+        </div>
+        <div class="track-detail">
+          <h3>大手企業から中小企業まで、現場にフィットする仕組みを構築</h3>
+          <p>
+            Orcusは、7年以上にわたるMicrosoft Power Platformの導入経験を持ち、厳格なガバナンスが求められる大手製造業・ヘルスケア・製薬・飲料メーカーから、スピード感重視の中小企業まで数多くの現場DXを支援してきました。
+          </p>
+          <div class="highlight-appeal">
+            「SaaS系のWebアプリでは実現できない、かゆい所に手が届く完全カスタマイズアプリを、ローコード・ノーコードで素早く構築できる」のがOrcus最大の強みです。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Contact -->
+  <section id="contact" class="section-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Contact</span>
+        <h2>まずは無料相談からお気軽にどうぞ</h2>
+        <p>現在お使いのIT環境や、お困りの業務についてお聞かせください。1〜2営業日以内にご返信いたします。<br><small style="color: #64748B;">※営業・宣伝目的やいたずら等のご連絡につきましては、ご返信を差し控えさせていただく場合がございます。あらかじめご了承ください。</small></p>
+      </div>
+      <div class="form-card" id="contactFormContainer">
+        <div class="form-placeholder">
+          お問い合わせフォームを読み込んでいます...
+        </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="container footer-wrap">
-      <div class="footer-logo">Orcus</div>
-      <div>Crafted and provided by Orcus.</div>
+    <div class="container">
+      &copy; 2026 Orcus All Rights Reserved.
     </div>
   </footer>
+
+  <!-- Floating AI Chatbot -->
+  <button type="button" class="chat-launcher" id="chatLauncher" aria-label="AIサポートチャットを開く">
+    <span>💬 AIに質問する</span>
+  </button>
+
+  <div class="chat-widget" id="chatWidget" aria-hidden="true">
+    <div class="chat-widget-bar">
+      <span>Orcus AIサポート</span>
+      <button type="button" class="chat-close-btn" id="chatCloseBtn" aria-label="チャットを閉じる">×</button>
+    </div>
+    <iframe class="chat-iframe" id="chatIframe" title="Orcus AIサポートチャット"></iframe>
+  </div>
+
+  <script>
+    (function() {
+      // ▼ 作成したGoogleフォームのURL（末尾に ?embedded=true がある埋め込み用URL）を設定してください
+      const GOOGLE_FORM_EMBED_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf3CswK5Xa5HUOFTlEeSTTzQxQ6tzKAoYYNhi9TZOFALf-6Pg/viewform?embedded=true';
+
+      // ▼ デプロイ済みGASチャットボットのウェブアプリURL
+      const CHATBOT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzVerrKGDwLjnRytKmBpycBMY8L0HtEUXh-KjCwF0FfAd683nXGlQVpo9Z_KqONc4Ue/exec';
+
+      // Googleフォーム埋め込み表示
+      const formContainer = document.getElementById('contactFormContainer');
+      if (GOOGLE_FORM_EMBED_URL && GOOGLE_FORM_EMBED_URL !== 'GOOGLE_FORM_EMBED_URL_HERE') {
+        const formFrame = document.createElement('iframe');
+        formFrame.className = 'google-form-frame';
+        formFrame.src = GOOGLE_FORM_EMBED_URL;
+        formFrame.title = 'Orcus 無料相談・お問い合わせフォーム';
+        formContainer.innerHTML = '';
+        formContainer.appendChild(formFrame);
+      } else {
+        formContainer.innerHTML = '<div class="form-placeholder">※ <code>index.html</code> 内の <code>GOOGLE_FORM_EMBED_URL</code> に作成したGoogleフォームの埋め込みURLを設定すると、ここにフォームが表示されます。</div>';
+      }
+
+      // チャットボット開閉制御
+      const launcher = document.getElementById('chatLauncher');
+      const widget = document.getElementById('chatWidget');
+      const closeBtn = document.getElementById('chatCloseBtn');
+      const chatIframe = document.getElementById('chatIframe');
+      let loaded = false;
+
+      launcher.addEventListener('click', function() {
+        const isOpen = widget.classList.toggle('open');
+        widget.setAttribute('aria-hidden', String(!isOpen));
+        if (isOpen && !loaded) {
+          chatIframe.src = CHATBOT_WEBAPP_URL;
+          loaded = true;
+        }
+      });
+
+      closeBtn.addEventListener('click', function() {
+        widget.classList.remove('open');
+        widget.setAttribute('aria-hidden', 'true');
+      });
+    })();
+  </script>
 
 </body>
 </html>
