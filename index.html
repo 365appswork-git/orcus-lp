@@ -4,6 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Orcus | DX・業務自動化・生成AI導入支援サービス</title>
+  <meta name="description" content="Microsoft Power Platformによる完全カスタム業務アプリ開発・自動化から、Copilot / Gemini × Antigravityを活用した生成AI導入まで一気通貫で伴走支援。初回1ヶ月限定スタートパック15万円（税抜）〜。">
+  <link rel="canonical" href="https://365appswork-git.github.io/orcus-lp/">
+
+  <!-- Google Search Console 所有権確認用（HTMLタグ方式を使う場合はcontentに確認コードを記入して有効化） -->
+  <meta name="google-site-verification" content="Ool6JrSOW8MFvab7_Qj5NGwOZJwFwt3t0fZgZ10Vlm8" />
+
+  <!-- OGP / SNSシェア設定 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orcus">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://365appswork-git.github.io/orcus-lp/">
+  <meta property="og:title" content="Orcus | DX・業務自動化・生成AI導入支援サービス">
+  <meta property="og:description" content="現場の「困った」をノーコード×生成AIで動く仕組みに。Power Platform開発と生成AI導入を現場目線で一気通貫伴走します。">
+  <meta property="og:image" content="https://365appswork-git.github.io/orcus-lp/%E7%A2%BA%E5%AE%9A_Orcus%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3.png">
+
+  <!-- X (Twitter) カード設定（横長OGPバナー画像を用意した場合は summary_large_image に変更可） -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Orcus | DX・業務自動化・生成AI導入支援サービス">
+  <meta name="twitter:description" content="現場の「困った」をノーコード×生成AIで動く仕組みに。Power Platform開発と生成AI導入を現場目線で一気通貫伴走します。">
+  <meta name="twitter:image" content="https://365appswork-git.github.io/orcus-lp/%E7%A2%BA%E5%AE%9A_Orcus%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3.png">
+
+  <!-- Google Analytics (GA4) 設定：計測ID（G-XXXXXXXXXX）を書き換えると有効になります -->
+  <script>
+    (function() {
+      var GA4_MEASUREMENT_ID = 'G-KFDLNF86VN';
+      if (GA4_MEASUREMENT_ID && GA4_MEASUREMENT_ID !== 'G-XXXXXXXXXX') {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_MEASUREMENT_ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){ dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', GA4_MEASUREMENT_ID);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -1433,6 +1470,9 @@
       launcher.addEventListener('click', function() {
         const isOpen = widget.classList.toggle('open');
         widget.setAttribute('aria-hidden', String(!isOpen));
+        if (isOpen && typeof window.gtag === 'function') {
+          window.gtag('event', 'chat_open', { event_category: 'engagement' });
+        }
         if (isOpen && !loaded) {
           chatIframe.src = CHATBOT_WEBAPP_URL;
           loaded = true;
