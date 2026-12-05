@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://365appswork-git.github.io/orcus-lp/sitemap.xml
